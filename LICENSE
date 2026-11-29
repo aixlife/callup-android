@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-party names: Plaud, CLOVA Note (NAVER), Samsung, Galaxy, T전화 and 에이닷
-(SK Telecom) are trademarks of their respective owners. This license covers only
-the code and icon in this repository, not those marks. The Gradle wrapper
-(gradle/wrapper/gradle-wrapper.jar) is distributed under the Apache License 2.0
-by Gradle, Inc.

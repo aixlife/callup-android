@@ -99,7 +99,7 @@ adb install -r --user 0 app/build/outputs/apk/debug/app-debug.apk
 
 ## 라이선스
 
-[MIT](LICENSE). 소프트웨어는 있는 그대로 제공되며, 사용으로 생긴 문제에 대해 만든 사람은 책임지지 않습니다.
+[MIT](LICENSE). 상표·제3자 고지는 [NOTICE](NOTICE)에 있습니다. 소프트웨어는 있는 그대로 제공되며, 사용으로 생긴 문제에 대해 만든 사람은 책임지지 않습니다.
 
 ---
 
