@@ -50,11 +50,12 @@
 
 ### 직접 빌드하기
 
-JDK 17과 안드로이드 SDK(compileSdk 36)가 필요합니다.
+JDK 17과 안드로이드 SDK(compileSdk 36)가 필요합니다. 안드로이드 스튜디오로 열면 SDK 위치가 자동으로 잡힙니다. 터미널에서 빌드할 때는 `ANDROID_HOME` 에 SDK 위치를 넣거나, `local.properties` 파일에 `sdk.dir=<SDK 위치>` 를 적어 주세요.
 
 ```bash
 git clone https://github.com/aixlife/callup-android.git
 cd callup-android
+export ANDROID_HOME=<SDK 위치>   # 예: ~/Library/Android/sdk
 ./gradlew assembleDebug
 adb install -r --user 0 app/build/outputs/apk/debug/app-debug.apk
 ```

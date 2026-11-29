@@ -56,7 +56,6 @@ class MainActivity : Activity() {
         store = Store(this)
         Ui.apply(this, store.themeMode)
         Notifier.ensureChannels(this)
-        handleMarkExtra(intent)
         window.statusBarColor = Ui.BG
         window.navigationBarColor = Ui.BG
         // 밝은 화면이면 상태바 글자를 어둡게
@@ -263,23 +262,12 @@ class MainActivity : Activity() {
         return bar
     }
 
-    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); handleMarkExtra(intent); loadAll() }
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); loadAll() }
 
     override fun onResume() {
         super.onResume()
         renderPermissions()
         loadAll()
-    }
-
-    /** 설치 전에 이미 올린 통화를 '올림'으로 표시하기 위한 입구(파일명 목록). 앱 안 상태만 바꾼다. */
-    private fun handleMarkExtra(i: Intent?) {
-        val names = i?.getStringExtra("markUploadedNames") ?: return
-        val set = names.split("|").map { it.trim() }.filter { it.isNotEmpty() }.toSet()
-        Thread {
-            val ids = Calls.list(this, 0, 6000).filter { it.displayName in set }.map { it.id }
-            store.markUploaded(ids)
-            runOnUiThread { Toast.makeText(this, "올림 표시 ${ids.size}개", Toast.LENGTH_SHORT).show(); loadAll() }
-        }.start()
     }
 
     private fun hasAudioPerm() = checkSelfPermission(Manifest.permission.READ_MEDIA_AUDIO) == PackageManager.PERMISSION_GRANTED
