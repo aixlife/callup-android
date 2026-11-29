@@ -1,0 +1,26 @@
+# 빌드 결과물 (다시 만들 수 있음)
+.gradle/
+.kotlin/
+build/
+app/build/
+*.apk
+*.aab
+
+# 개인 환경
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# 서명 키·비밀번호 (절대 올리지 않음)
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+
+# 통화 녹음·캡처 (개인정보)
+*.m4a
+*.mp3
+*.amr
+*.wav
+captures/

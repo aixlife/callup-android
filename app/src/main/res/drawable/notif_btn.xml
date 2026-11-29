@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 알림 [올리기] 버튼 바탕. 앱 강조색(주황)과 같다. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#F28C28" />
+    <corners android:radius="18dp" />
+</shape>
