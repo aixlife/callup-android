@@ -10,8 +10,8 @@ android {
         applicationId = "ai.aixlife.callplaud"
         minSdk = 33
         targetSdk = 36
-        versionCode = 7
-        versionName = "0.3.3"
+        versionCode = 8
+        versionName = "0.3.4"
     }
     // 서명은 선택 사항이다. 아래 환경변수를 주면 그 키로 release 를 서명하고, 없으면 서명 안 된 release 가 나온다.
     // 키 파일과 비밀번호는 저장소에 넣지 않는다.

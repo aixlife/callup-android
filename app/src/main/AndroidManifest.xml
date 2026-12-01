@@ -6,6 +6,8 @@
     <!-- 키워드 통화를 손대지 않고 넘기려면 백그라운드에서 받는 앱(플라우드·클로바노트) 화면을 열어야 한다. 이 권한이 그 예외를 준다. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- 오래 안 쓰면 새 녹음 감지가 미뤄지지 않게, 처음 설정에서 배터리 최적화 예외를 묻는다. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <queries>
         <package android:name="ai.plaud.android.plaud" />

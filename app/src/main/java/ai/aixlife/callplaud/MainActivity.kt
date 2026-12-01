@@ -272,10 +272,11 @@ class MainActivity : Activity() {
 
     private fun hasAudioPerm() = checkSelfPermission(Manifest.permission.READ_MEDIA_AUDIO) == PackageManager.PERMISSION_GRANTED
     private fun hasNotifPerm() = checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+    private fun ignoresBattery() = getSystemService(android.os.PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
 
     /**
      * 처음 설정 안내. 끝나지 않은 단계가 하나라도 있으면 맨 위에 체크리스트로 보인다.
-     * 1 받는 앱(플라우드·클로바노트)  2 녹음 읽기·알림  3 다른 앱 위에 표시. 모두 끝나면 사라진다.
+     * 1 받는 앱(플라우드·클로바노트)  2 녹음 읽기·알림  3 다른 앱 위에 표시  4 배터리 제한 없음. 모두 끝나면 사라진다.
      */
     private fun renderPermissions() {
         permBox.removeAllViews()
@@ -291,6 +292,14 @@ class MainActivity : Activity() {
             },
             Triple("다른 앱 위에 표시 허용", "키워드 통화를 알아서 올리거나, 클로바노트에 여러 개를 차례로 보낼 때 필요합니다. 목록에서 '콜업'을 켜 주세요", Settings.canDrawOverlays(this)) to {
                 startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+            },
+            // 오래 안 쓰면 폰이 앱을 대기 버킷 RARE로 내리고, 새 녹음 감지 작업이 할당량에 막혀 앱을 열 때까지 미뤄진다.
+            // 배터리 최적화 예외 앱은 EXEMPTED 버킷이라 할당량을 받지 않는다.
+            Triple("배터리 사용 제한 없음", "폰을 한참 안 쓰다가 통화해도 끝나자마자 알림이 오게 합니다. 뜨는 창에서 '확인'을 눌러 주세요", ignoresBattery()) to {
+                runCatching {
+                    startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")))
+                }.onFailure { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
+                Unit
             },
         )
         val left = steps.count { !it.first.third }
