@@ -62,7 +62,7 @@
 
 <img src="docs/guide/inst-1.png" width="420" alt="유해한 파일일 수도 있음, 무시하고 다운로드">
 
-다 받아지면 크롬 오른쪽 위 점 3개를 누르고 [다운로드]로 들어가서 callup.apk를 누릅니다. 알림창의 "다운로드 완료"를 눌러도 돼요.
+다 받아지면 크롬 오른쪽 위 점 3개를 누르고 [다운로드]로 들어가서 callup.apk를 누릅니다.
 
 <p>
 <img src="docs/guide/inst-2.png" width="280" alt="크롬 메뉴의 다운로드">
