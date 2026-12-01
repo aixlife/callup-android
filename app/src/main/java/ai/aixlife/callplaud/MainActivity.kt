@@ -412,7 +412,8 @@ class MainActivity : Activity() {
         uploadBtn.isEnabled = false
         uploadBtn.text = "준비 중 · ${items.size}개"
         Thread {
-            val r = runCatching { Uploader.send(this, Uploader.prepare(this, items), fromBackground = false) }
+            val r = runCatching { Uploader.send(this, Uploader.prepare(this, items), fromBackground = false,
+                back = Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)) }
                 .getOrDefault(Uploader.Result.FAILED)
             if (r == Uploader.Result.OK) store.markUploaded(items.map { it.id })
             runOnUiThread {

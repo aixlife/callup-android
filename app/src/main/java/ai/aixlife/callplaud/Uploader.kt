@@ -38,6 +38,16 @@ object Uploader {
     private const val KEEP_MS = 24 * 3600 * 1000L
     /** 클로바노트에 연달아 넘길 때 앞의 것을 받아 갈 시간 */
     private const val GAP_MS = 4_000L
+    /**
+     * 플라우드를 연 뒤 원래 화면으로 돌아가기까지 기다리는 시간.
+     * 플라우드는 화면이 열리고 1초 안에 파일을 자기 폴더로 복사하고, 그 뒤 변환·업로드는 뒤에서 이어간다
+     * (2026-12-01 실측: 41분 통화, 연 지 7초 만에 홈으로 나갔는데 서버 도착·전사 완료).
+     * 4초 만에 다른 앱 화면이 덮였을 때는 끊긴 적이 있어(11-23) 넉넉히 둔다.
+     */
+    private const val LEAVE_MS = 8_000L
+
+    /** 홈 화면 */
+    fun homeIntent(): Intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
     fun shareDir(ctx: Context): File = File(ctx.cacheDir, "share").apply { mkdirs() }
 
@@ -150,7 +160,7 @@ object Uploader {
      *   안드로이드가 뒤에서 다른 앱 화면 여는 걸 막으므로, '다른 앱 위에 표시' 권한으로
      *   1px 창을 띄운 채 차례로 연다(로그: BAL_ALLOW_NON_APP_VISIBLE_WINDOW).
      */
-    fun send(ctx: Context, files: List<Shared>, fromBackground: Boolean): Result {
+    fun send(ctx: Context, files: List<Shared>, fromBackground: Boolean, back: Intent? = homeIntent()): Result {
         val targets = ready(ctx)
         if (targets.isEmpty() || files.isEmpty()) return Result.NO_TARGET
         val intents = intentsFor(targets, files)
@@ -176,6 +186,7 @@ object Uploader {
                 latch.countDown()
             }
             latch.await(5, java.util.concurrent.TimeUnit.SECONDS)
+            if (launched == 1) leavePlaud(app, intents, back)
             return if (launched == 1) Result.OK else Result.FAILED
         }
         if (!Settings.canDrawOverlays(ctx)) return Result.NEED_OVERLAY
@@ -205,7 +216,42 @@ object Uploader {
             }
         }
         latch.await(10 + intents.size * GAP_MS / 1000 + 5, java.util.concurrent.TimeUnit.SECONDS)
+        if (launched == intents.size) leavePlaud(app, intents, back)
         return if (launched == intents.size) Result.OK else Result.FAILED
+    }
+
+    /**
+     * 플라우드는 화면을 열어야만 파일을 받는다(공개 업로드 문이 없음). 받아 간 뒤에는 화면이 떠 있을 필요가
+     * 없으므로 잠시 뒤 원래 있던 곳(홈 또는 콜업)으로 돌려보낸다. 작업 스레드에서 부른다.
+     * 통화 중이면 통화 화면을 가리지 않게 건너뛴다.
+     */
+    private fun leavePlaud(app: Context, intents: List<Intent>, back: Intent?) {
+        if (back == null || intents.lastOrNull()?.component?.packageName != Target.PLAUD.pkg) return
+        if (!Settings.canDrawOverlays(app)) return
+        Thread.sleep(LEAVE_MS)
+        val mode = app.getSystemService(android.media.AudioManager::class.java).mode
+        if (mode == android.media.AudioManager.MODE_IN_CALL || mode == android.media.AudioManager.MODE_IN_COMMUNICATION ||
+            mode == android.media.AudioManager.MODE_RINGTONE) return
+        val main = Handler(Looper.getMainLooper())
+        val done = java.util.concurrent.CountDownLatch(1)
+        main.post {
+            // 뒤에서 다른 화면을 열려면 콜업 창이 하나 떠 있어야 한다(send 와 같은 방식)
+            val wm = app.getSystemService(WindowManager::class.java)
+            val v = View(app)
+            val lp = WindowManager.LayoutParams(
+                1, 1,
+                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
+                PixelFormat.TRANSLUCENT,
+            )
+            val added = runCatching { wm.addView(v, lp) }.isSuccess
+            main.postDelayed({
+                runCatching { app.startActivity(back) }
+                if (added) main.postDelayed({ runCatching { wm.removeView(v) } }, 1500)
+                done.countDown()
+            }, 200)
+        }
+        done.await(5, java.util.concurrent.TimeUnit.SECONDS)
     }
 
     fun message(r: Result, label: String): String = when (r) {
