@@ -1,20 +1,45 @@
+<div align="center">
+
+<img src="docs/images/icon.png" width="128" alt="콜업 아이콘">
+
 # 콜업 (Callup)
 
+**갤럭시에서 통화가 끝나면, 그 통화 녹음을 클로바노트나 플라우드로 바로 넘겨 주는 앱입니다.**<br>
+알림에 뜬 [올리기]만 누르면 클로바노트가 받아쓰기를 시작해요.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/aixlife/callup-android)](https://github.com/aixlife/callup-android/releases)
 ![Android 13+](https://img.shields.io/badge/Android-13%2B-3DDC84)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF)
 
-<img src="docs/images/icon.png" width="96" alt="콜업 아이콘">
-
-갤럭시에서 통화가 끝나면, 그 통화 녹음을 클로바노트나 플라우드로 바로 넘겨 주는 앱입니다.
-
-통화 끝날 때마다 녹음 파일 찾아서 받아쓰기 앱에 옮기는 일을 콜업이 대신합니다. 알림에 뜬 [올리기]만 누르면 클로바노트가 받아쓰기를 시작해요.
+[설치 가이드](#설치-가이드) · [쓰는 법](#6-쓰는-법) · [플라우드](#7-플라우드를-쓰는-분) · [안 될 때](#8-안-될-때) · [개발자용 정보](#개발자용-정보) · [개인정보](#통화-녹음과-개인정보) · [English](#english-short)
 
 ### [콜업 설치 파일 받기 (callup.apk)](https://github.com/aixlife/callup-android/releases/latest/download/callup.apk)
 
-갤럭시 폰에서 위 링크를 누르면 바로 받아져요. 설치부터 첫 통화까지 아래 순서대로 따라 하시면 됩니다.
+[최신 버전 릴리스 페이지](https://github.com/aixlife/callup-android/releases/latest)
+
+<img src="docs/images/notification.png" width="480" alt="통화가 끝나면 뜨는 알림의 올리기 버튼">
+
+<p>
+<img src="docs/images/first-run.png" width="220" alt="콜업 첫 실행 화면">
+<img src="docs/guide/use-2.png" width="220" alt="클로바노트 받아쓰기 완료와 AI 요약하기">
+</p>
+
+<sub>통화 끝 알림의 [올리기] → 받아쓰기 완료. 실제 앱 화면입니다.</sub>
+
+</div>
+
+## 이런 분께 맞습니다
+
+| 이런 분 | 콜업이 하는 일 |
+|---|---|
+| **통화 녹음을 받아쓰기 앱으로 옮기는 분** | 통화 끝날 때마다 녹음 파일 찾아서 옮기는 일을 대신합니다 |
+| **특정 고객 통화를 자동으로 올리고 싶은 분** | 연락처 이름에 정해 둔 키워드가 들어간 통화는 끝나면 바로 올립니다 |
+| **녹음이 밖으로 나가는 게 걱정인 분** | 콜업은 인터넷 권한이 없는 앱이라 녹음이 콜업을 거쳐 밖으로 나가지 않습니다 |
 
 ## 설치 가이드
+
+갤럭시 폰에서 위 [설치 파일 링크](https://github.com/aixlife/callup-android/releases/latest/download/callup.apk)를 누르면 바로 받아져요. 설치부터 첫 통화까지 아래 순서대로 따라 하시면 됩니다.
 
 1. [시작 전에 준비할 것](#1-시작-전에-준비할-것)
 2. [통화 자동 녹음 켜기](#2-통화-자동-녹음-켜기)
